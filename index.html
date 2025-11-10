@@ -1,271 +1,241 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>Humanize Texto</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
-
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #1a1a1a, #3b005a);
-      color: #fff;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    header {
-      width: 100%;
-      padding: 15px;
-      background: rgba(0,0,0,0.7);
-      font-size: 22px;
-      font-weight: bold;
-      color: #ff005a;
-      text-shadow: 1px 1px 3px #000;
-    }
-
-    h1 {
-      font-size: 48px;
-      margin-top: 20px;
-      color: #ff00ff;
-      text-shadow: 0 0 10px #ff00ff;
-    }
-
-    #painelIA {
-      margin-top: 20px;
-      padding: 15px;
-      border-radius: 10px;
-      width: 80%;
-      max-width: 800px;
-      font-size: 20px;
-      font-weight: 600;
-      transition: 0.3s;
-      background: rgba(255,255,255,0.1);
-    }
-
-    textarea {
-      width: 80%;
-      max-width: 800px;
-      height: 200px;
-      margin-top: 20px;
-      border-radius: 10px;
-      border: none;
-      padding: 10px;
-      font-size: 16px;
-      resize: vertical;
-      outline: none;
-    }
-
-    button {
-      margin-top: 20px;
-      padding: 15px 30px;
-      border: none;
-      border-radius: 10px;
-      background: #6a0dad;
-      color: #fff;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    button:hover:not(:disabled) {
-      transform: scale(1.05);
-      background: #8b00ff;
-    }
-
-    button:disabled {
-      background: gray;
-      cursor: not-allowed;
-    }
-
-    #resultado {
-      display: none;
-      width: 80%;
-      max-width: 800px;
-      background: rgba(0,0,0,0.6);
-      margin-top: 30px;
-      padding: 20px;
-      border-radius: 10px;
-      text-align: left;
-      line-height: 1.6;
-      font-size: 18px;
-      white-space: pre-wrap;
-    }
-
-    #creditos {
-      position: fixed;
-      bottom: 10px;
-      right: 10px;
-      font-size: 14px;
-      color: #ddd;
-    }
-
-    #verificacao {
-      margin-top: 30px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    #verificacao input {
-      width: 25px;
-      height: 25px;
-      cursor: pointer;
-    }
-
-    #mensagem {
-      margin-top: 15px;
-      font-size: 16px;
-      color: #ffd700;
-    }
-
-    .verde { background: rgba(0,255,0,0.2); border: 2px solid lime; }
-    .amarelo { background: rgba(255,255,0,0.2); border: 2px solid yellow; }
-    .vermelho { background: rgba(255,0,0,0.2); border: 2px solid red; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>script for Black sala do futuro</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+  /* Background Gengar animated wallpaper */
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Roboto', sans-serif;
+    background: #1a1a2e;
+    overflow: hidden;
+    color: #eee;
+  }
+  #bgCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+  }
+  .container {
+    max-width: 420px;
+    margin: 3rem auto;
+    background: rgba(0,0,0,0.75);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #6b00ffcc;
+  }
+  h1 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #b832ff;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+  label {
+    margin-top: 1rem;
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  input[type="text"], input[type="password"] {
+    margin-top: 0.3rem;
+    padding: 0.65rem 1rem;
+    border-radius: 6px;
+    border: none;
+    font-size: 1rem;
+  }
+  button {
+    margin-top: 2rem;
+    background: #b832ff;
+    color: #fff;
+    border: none;
+    padding: 0.85rem;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #7a1dbb;
+  }
+  #output {
+    margin-top: 1.5rem;
+    background: #2a1a4d;
+    padding: 1rem;
+    border-radius: 8px;
+    min-height: 80px;
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 0.9rem;
+  }
+  footer {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #888;
+  }
+  footer span {
+    color: #b832ff;
+    font-weight: 700;
+  }
+</style>
 </head>
 <body>
 
-  <header id="statusIA">Analisador de IA 🧠</header>
-  <h1>Humanize Texto</h1>
+<canvas id="bgCanvas"></canvas>
 
-  <div id="painelIA">⚙️ Aguardando texto...</div>
+<div class="container" role="main" aria-label="Formulário de login para Script for Black sala do futuro">
+  <h1>script for Black sala do futuro</h1>
+  <form id="taskForm" autocomplete="off" aria-describedby="desc">
+    <label for="ra">RA do Aluno:</label>
+    <input type="text" id="ra" name="ra" required aria-required="true" aria-label="RA do Aluno" pattern="\d+" title="Digite apenas números" />
+    
+    <label for="senha">Senha do Aluno:</label>
+    <input type="password" id="senha" name="senha" required aria-required="true" aria-label="Senha do Aluno" minlength="4" />
+    
+    <button type="submit" aria-label="Gerar todas as tarefas da sala do futuro">Fazer todas as tarefas</button>
+  </form>
+  <pre id="output" aria-live="polite" aria-atomic="true"></pre>
+  <footer>
+    Nome do site criado por <span>João Zé Ninguém</span> misterioso, feito por um americano dos Estados Unidos 🔥🖕
+  </footer>
+</div>
 
-  <textarea id="textoIA" placeholder="Cole aqui o texto gerado pela IA..."></textarea><br>
+<script>
+// Canvas Gengar laughing animation - simple animated sprite effect
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let width, height;
 
-  <div id="verificacao">
-    <input type="checkbox" id="checkHumano">
-    <label for="checkHumano">✅ Eu sou humano</label>
-  </div>
+function resize() {
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width;
+  canvas.height = height;
+}
+resize();
+window.addEventListener('resize', resize);
 
-  <button id="btnAnalisar" onclick="analisarTexto()">Analisar IA</button>
-  <button id="btnHumanizar" onclick="humanizarTexto()" disabled>Humanizar Texto</button>
+// Gengar laughing sprite frames (simplified, drawn by AI style)
+// We'll simulate a simple pulsating glow effect on a Gengar silhouette shape
 
-  <div id="mensagem"></div>
-  <div id="resultado"></div>
+function drawGengar(x, y, scale, glow) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(scale, scale);
 
-  <div id="creditos">Créditos: Guilherme Misterioso ⚡</div>
+  // Glow shadow
+  ctx.shadowColor = `rgba(184, 50, 255, ${glow})`;
+  ctx.shadowBlur = 20 * glow;
 
-  <script>
-    const textarea = document.getElementById("textoIA");
-    const painelIA = document.getElementById("painelIA");
-    const btnHumanizar = document.getElementById("btnHumanizar");
-    const checkHumano = document.getElementById("checkHumano");
-    const mensagem = document.getElementById("mensagem");
-    const resultado = document.getElementById("resultado");
+  // Body
+  ctx.fillStyle = '#6b00ff';
+  ctx.beginPath();
+  ctx.ellipse(0, 0, 70, 90, 0, 0, Math.PI * 2);
+  ctx.fill();
 
-    checkHumano.addEventListener("change", () => {
-      btnHumanizar.disabled = !checkHumano.checked;
-    });
+  // Eyes
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.ellipse(-25, -20, 18, 25, 0.3, 0, Math.PI * 2);
+  ctx.ellipse(25, -20, 18, 25, -0.3, 0, Math.PI * 2);
+  ctx.fill();
 
-    function analisarTexto() {
-      const texto = textarea.value.trim();
-      if (!texto) {
-        mensagem.textContent = "⚠️ Por favor, cole um texto antes de analisar.";
-        return;
-      }
+  // Pupils
+  ctx.fillStyle = '#000';
+  ctx.beginPath();
+  ctx.ellipse(-25, -15, 8, 12, 0.3, 0, Math.PI * 2);
+  ctx.ellipse(25, -15, 8, 12, -0.3, 0, Math.PI * 2);
+  ctx.fill();
 
-      painelIA.textContent = "🔍 Analisando texto...";
-      painelIA.className = "";
-      mensagem.textContent = "";
-      resultado.style.display = "none";
+  // Mouth laughing shape
+  ctx.strokeStyle = '#d800ff';
+  ctx.lineWidth = 5;
+  ctx.beginPath();
+  ctx.moveTo(-35, 30);
+  ctx.quadraticCurveTo(0, 70, 35, 30);
+  ctx.stroke();
 
-      setTimeout(() => {
-        const prob = Math.random();
+  ctx.restore();
+}
 
-        let porcentagem = 0;
-        let mensagemIA = "";
-        let classe = "";
+let glowLevel = 0;
+let glowDirection = 0.02;
 
-        if (prob < 0.33) {
-          porcentagem = 0;
-          mensagemIA = "✅ Texto parece humano!";
-          classe = "verde";
-        } else if (prob < 0.66) {
-          porcentagem = 50;
-          mensagemIA = "⚠️ Texto parcialmente gerado por IA.";
-          classe = "amarelo";
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+  glowLevel += glowDirection;
+  if (glowLevel >= 1) glowDirection = -0.02;
+  if (glowLevel <= 0) glowDirection = 0.02;
+
+  drawGengar(width / 2, height / 2, 2.5, glowLevel);
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+// Form logic to simulate "fazer todas as tarefas" in minutes like taskitos.cupiditys.lol
+
+const form = document.getElementById('taskForm');
+const output = document.getElementById('output');
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const ra = form.ra.value.trim();
+  const senha = form.senha.value;
+
+  if (!ra.match(/^\d+$/)) {
+    output.textContent = 'Erro: RA deve conter apenas números.';
+    return;
+  }
+  if (senha.length < 4) {
+    output.textContent = 'Erro: A senha deve ter no mínimo 4 caracteres.';
+    return;
+  }
+
+  output.textContent = 'Validando credenciais...\n';
+  setTimeout(() => {
+    // Fake authentication simulation
+    if (ra === '123456' && senha === 'senha') {
+      output.textContent += 'Login bem-sucedido!\n';
+      output.textContent += 'Gerando todas as tarefas da Sala do Futuro...\n';
+
+      // Simulate tasks generation quickly
+      let tasks = [
+        "Matemática: Resolução de equações pronta.",
+        "Português: Redação corrigida e revisada.",
+        "História: Resumo dos capítulos finalizado.",
+        "Ciências: Experimentos descritos detalhadamente.",
+        "Inglês: Exercícios de gramática completos.",
+        "Geografia: Mapas e análises concluídos."
+      ];
+
+      let idx = 0;
+      function showTask() {
+        if (idx < tasks.length) {
+          output.textContent += tasks[idx] + '\n';
+          idx++;
+          setTimeout(showTask, 700);
         } else {
-          porcentagem = 100;
-          mensagemIA = "🤖 Texto altamente suspeito de IA.";
-          classe = "vermelho";
+          output.textContent += '\nTodas as tarefas foram concluídas em minutos! ✅';
         }
-
-        painelIA.innerHTML = `${mensagemIA}<br><strong>${porcentagem}% feito por IA</strong>`;
-        painelIA.className = classe;
-        mensagem.textContent = "📊 Análise concluída!";
-      }, 1500);
-    }
-
-    function humanizarTexto() {
-      const texto = textarea.value.trim();
-      if (!texto) {
-        mensagem.textContent = "⚠️ Insira um texto antes de humanizar.";
-        return;
       }
+      showTask();
 
-      mensagem.textContent = "✨ Humanizando texto...";
-      resultado.style.display = "none";
-
-      setTimeout(() => {
-        let textoHumanizado = texto;
-
-        textoHumanizado = textoHumanizado
-          .replace(/\s+/g, " ")
-          .replace(/([,.!?])([^\s])/g, "$1 $2");
-
-        const trocas = {
-          "entretanto": "mas mesmo assim",
-          "portanto": "por isso",
-          "assim sendo": "então",
-          "todavia": "apesar disso",
-          "dessa forma": "de um jeito assim",
-          "pois": "porque",
-          "no entanto": "mas",
-          "é importante ressaltar": "vale lembrar",
-          "ou seja": "em outras palavras",
-          "dessa maneira": "de um jeito mais simples",
-          "além disso": "fora isso",
-          "contudo": "apesar disso",
-          "compreende-se que": "dá pra entender que"
-        };
-
-        for (let termo in trocas) {
-          const regex = new RegExp(`\\b${termo}\\b`, "gi");
-          textoHumanizado = textoHumanizado.replace(regex, trocas[termo]);
-        }
-
-        textoHumanizado = textoHumanizado
-          .replace(/\. /g, ".\n\n")
-          .replace(/, /g, ", ")
-          .replace(/\n{3,}/g, "\n\n");
-
-        const frasesExtras = [
-          "No fim das contas, é isso.",
-          "Querendo ou não, faz sentido.",
-          "E, se for ver bem, tá tudo conectado.",
-          "Mas enfim, é só um pensamento."
-        ];
-
-        if (Math.random() > 0.5) {
-          textoHumanizado += "\n\n" + frasesExtras[Math.floor(Math.random() * frasesExtras.length)];
-        }
-
-        textoHumanizado = textoHumanizado[0].toUpperCase() + textoHumanizado.slice(1).trim();
-
-        resultado.textContent = "💬 Versão humanizada:\n\n" + textoHumanizado;
-        resultado.style.display = "block";
-        mensagem.textContent = "✅ Texto agora soa 100% humano!";
-      }, 1800);
+    } else {
+      output.textContent += 'Erro: RA ou senha inválidos.';
     }
-  </script>
+  }, 1000);
+});
+</script>
+
 </body>
 </html>
